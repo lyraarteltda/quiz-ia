@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sobre — Quiz IA — Maestros da IA</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23ffe600'/%3E%3Crect x='6' y='6' width='88' height='88' fill='none' stroke='%230a0a0a' stroke-width='8'/%3E%3Ctext x='50' y='74' font-family='Arial Black,Arial' font-weight='900' font-size='62' text-anchor='middle' fill='%230a0a0a'%3E%3F%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .about-page { min-height: 100vh; display: flex; flex-direction: column; }
+    .about-nav {
+      display: flex; align-items: center; gap: var(--space-md);
+      padding: var(--space-md) var(--space-xl);
+      border-bottom: var(--bw) solid var(--ink);
+      background: var(--yellow); position: sticky; top: 0; z-index: 100;
+    }
+    .about-nav a {
+      color: var(--ink); text-decoration: none;
+      font-family: var(--mono); font-size: 13px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .06em;
+      display: flex; align-items: center; gap: 8px;
+      background: var(--bg-elev); border: var(--bw) solid var(--ink);
+      box-shadow: var(--shadow-sm); padding: 8px 14px;
+      transition: transform .07s, box-shadow .07s;
+    }
+    .about-nav a:hover { transform: translate(-2px,-2px); box-shadow: var(--shadow); }
+    .about-content { flex: 1; max-width: 760px; margin: 0 auto; padding: var(--space-2xl) var(--space-xl); width: 100%; }
+    .about-hero { margin-bottom: var(--space-2xl); }
+    .about-hero .tag {
+      display: inline-block; background: var(--accent); color: #fff;
+      border: var(--bw) solid var(--ink); box-shadow: var(--shadow-sm);
+      font-family: var(--mono); font-size: 11px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .14em; padding: 6px 12px; margin-bottom: var(--space-md);
+    }
+    .about-hero h1 {
+      font-family: var(--display); font-size: clamp(40px, 8vw, 68px);
+      text-transform: uppercase; letter-spacing: -.03em; line-height: .98; margin-bottom: var(--space-md);
+    }
+    .about-hero p { color: var(--text-muted); font-size: 18px; font-weight: 600; max-width: 56ch; }
+    .about-section {
+      background: var(--bg-card); border: var(--bw) solid var(--ink);
+      box-shadow: var(--shadow); padding: var(--space-xl); margin-bottom: var(--space-lg);
+    }
+    .about-section h2 {
+      font-family: var(--display); font-size: 22px; text-transform: uppercase;
+      margin-bottom: var(--space-md); display: flex; align-items: center; gap: var(--space-sm);
+    }
+    .about-section h2 .n {
+      width: 36px; height: 36px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--yellow); border: var(--bw) solid var(--ink); box-shadow: var(--shadow-sm);
+      font-family: var(--display); font-size: 16px;
+    }
+    .about-section p, .about-section li { color: var(--text-muted); font-size: 16px; line-height: 1.7; font-weight: 500; }
+    .about-section p + p { margin-top: var(--space-md); }
+    .steps-list { list-style: none; counter-reset: steps; padding: 0; margin-top: var(--space-sm); }
+    .steps-list li {
+      counter-increment: steps; display: flex; gap: var(--space-md);
+      padding: var(--space-md) 0; border-bottom: 2px solid var(--ink); align-items: flex-start;
+    }
+    .steps-list li:last-child { border-bottom: none; }
+    .steps-list li::before {
+      content: counter(steps); min-width: 36px; height: 36px; flex-shrink: 0;
+      background: var(--accent); color: #fff; border: var(--bw) solid var(--ink);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--display); font-size: 16px;
+    }
+    .byok-highlight {
+      background: var(--yellow); border: var(--bw) solid var(--ink); box-shadow: var(--shadow-sm);
+      padding: var(--space-lg); margin-top: var(--space-sm);
+    }
+    .byok-highlight p { color: var(--ink); }
+    .byok-highlight strong { color: var(--ink); }
+    .services-list { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-md); }
+    .service-badge {
+      background: var(--bg-elev); color: var(--ink); border: var(--bw) solid var(--ink);
+      padding: 6px 14px; border-radius: var(--pill); font-size: 13px; font-weight: 800;
+    }
+    .cta-section { text-align: center; padding: var(--space-2xl) var(--space-xl) var(--space-lg); }
+    .cta-btn {
+      display: inline-block; padding: 18px 50px; background: var(--accent); color: #fff;
+      border: var(--bw) solid var(--ink); box-shadow: var(--shadow);
+      font-family: var(--display); font-size: 18px; text-transform: uppercase; text-decoration: none;
+      transition: transform .08s, box-shadow .08s;
+    }
+    .cta-btn:hover { transform: translate(-3px,-3px); box-shadow: var(--shadow-lg); }
+    .cta-btn:active { transform: translate(6px,6px); box-shadow: none; }
+    .about-footer {
+      text-align: center; padding: var(--space-xl);
+      color: var(--text-muted); font-size: 13px; font-weight: 600;
+      border-top: var(--bw) solid var(--ink); background: var(--bg-elev);
+    }
+    .about-footer a { color: var(--text-dim); text-decoration: underline; font-size: 12px; }
+    .footer-sep { margin: 0 8px; color: var(--text-dim); }
+    @media (max-width: 768px) {
+      .about-content { padding: var(--space-xl) var(--space-md); }
+      .about-nav { padding: var(--space-md); }
+      .about-section { padding: var(--space-lg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-gradient"></div>
+  <div class="about-page">
+    <nav class="about-nav">
+      <a href="index.html">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        Voltar para a ferramenta
+      </a>
+    </nav>
+
+    <div class="about-content">
+      <div class="about-hero">
+        <span class="tag">Comunidade Maestros da IA</span>
+        <h1>Quiz IA</h1>
+        <p>Crie quizzes e diagnósticos interativos de captura de leads — prontos para publicar. Você descreve o tema e o objetivo, e a IA monta as perguntas, a lógica de pontuação e os perfis de resultado, entregando um quiz interativo de verdade (não um texto descrevendo um quiz).</p>
+      </div>
+
+      <div class="about-section">
+        <h2><span class="n">?</span> O que faz</h2>
+        <p>A Quiz IA transforma um briefing simples em um <strong>quiz interativo completo e funcional</strong>: tela de abertura, perguntas de múltipla escolha uma a uma, barra de progresso, uma lógica de pontuação que escolhe o perfil de resultado certo para cada pessoa, uma tela de captura de e-mail/WhatsApp e a tela de resultado com chamada para ação.</p>
+        <p>Você vê a prévia ao vivo, ajusta o estilo visual e <strong>baixa um único arquivo .html autocontido</strong> — é só hospedar ou embedar no seu funil. Diferente de pedir "um quiz" no chat (que devolve só o texto), aqui o motor renderiza o quiz funcionando, com a pontuação embutida, do mesmo jeito toda vez.</p>
+        <div class="services-list">
+          <span class="service-badge">OpenRouter</span>
+          <span class="service-badge">OpenAI</span>
+          <span class="service-badge">Claude · GPT · Gemini · DeepSeek</span>
+        </div>
+      </div>
+
+      <div class="about-section">
+        <h2><span class="n">★</span> Para quem</h2>
+        <p>Para criadores, coaches, infoprodutores e donos de pequenos negócios da Comunidade Maestros da IA que querem <strong>capturar e segmentar leads</strong> com um funil que engaja. Use para qualificar leads antes de uma oferta, recomendar um produto/plano, gerar um diagnóstico com nota e plano de ação, ou descobrir o perfil/persona da pessoa — em cada lançamento, cada campanha, cada segmento.</p>
+      </div>
+
+      <div class="about-section">
+        <h2><span class="n">▸</span> Como usar</h2>
+        <ol class="steps-list">
+          <li><span>Descreva o tema do quiz, o público-alvo e escolha o objetivo (qualificar, recomendar, diagnosticar ou descobrir o perfil).</span></li>
+          <li><span>Defina o nº de perguntas, o nº de perfis de resultado, o tom de voz e quais campos pedir na captura (nome, e-mail, WhatsApp).</span></li>
+          <li><span>Cole a sua chave de IA (BYOK) e clique em "Gerar quiz". A IA monta as perguntas, a pontuação e os resultados.</span></li>
+          <li><span>Veja a prévia ao vivo, troque o estilo visual e revise a estrutura. Gere de novo quantas vezes quiser.</span></li>
+          <li><span>Baixe o arquivo .html, hospede no seu domínio e conecte o webhook para receber os leads no seu CRM/automação.</span></li>
+        </ol>
+      </div>
+
+      <div class="about-section">
+        <h2><span class="n">⚿</span> Suas chaves, seu controle</h2>
+        <div class="byok-highlight">
+          <p>Esta ferramenta usa o modelo <strong>BYOK (Bring Your Own Key)</strong>: você insere a sua própria chave de API diretamente no navegador.</p>
+          <p>A chave fica armazenada <strong>apenas no localStorage do seu navegador</strong>. Ela <strong>nunca</strong> é enviada para os nossos servidores, nunca é salva em banco de dados e nunca sai do seu dispositivo. Você pode visualizar, alterar ou apagar a sua chave a qualquer momento.</p>
+        </div>
+      </div>
+
+      <div class="cta-section">
+        <a href="https://quizia.maestrosdaia.com" class="cta-btn">Acessar ferramenta</a>
+      </div>
+    </div>
+
+    <footer class="about-footer">
+      <p>Feito com carinho para a comunidade <strong>Maestros da IA</strong></p>
+      <p style="margin-top: 8px;">
+        <a href="privacy-policy.html">Política de Privacidade</a>
+        <span class="footer-sep">·</span>
+        <a href="data-deletion.html">Solicitar Exclusão de Dados</a>
+      </p>
+    </footer>
+  </div>
+</body>
+</html>
